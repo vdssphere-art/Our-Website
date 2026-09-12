@@ -32,24 +32,29 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>
-                <a href="#about" className="hover:text-white transition-colors">
+                <Link href="/#about" className="hover:text-white transition-colors">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <Link href="/#services" className="hover:text-white transition-colors">
                   Our Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#portfolio" className="hover:text-white transition-colors">
-                  Featured Work
-                </a>
+                <Link href="/portfolio" className="hover:text-white transition-colors">
+                  Portfolio & Work
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-white transition-colors">
+                <Link href="/blogs" className="hover:text-white transition-colors font-medium text-gray-200">
+                  Blogs & Insights
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contact" className="hover:text-white transition-colors">
                   Get In Touch
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
