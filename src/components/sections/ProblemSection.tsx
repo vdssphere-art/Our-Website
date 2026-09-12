@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import SplashCursor from "../SplashCursor";
 
 type Step = {
   number: number;
@@ -14,14 +15,14 @@ const steps: Step[] = [
 ];
 
 const jobs = [
-  "Full-stack developer",
-  "Back-end developer",
-  "Front-end Developer",
-  "AI Engineer",
-  "Data Scientist",
-  "Mobile Developer",
-  "DevOps",
-  "AI Developer",
+  "Web Development",
+  "Mobile App Dev",
+  "SEO Optimization",
+  "UI/UX Design",
+  "Digital Marketing",
+  "E-Commerce Solutions",
+  "Custom Software",
+  "Performance Tuning",
 ];
 
 export default function ProblemSection() {
@@ -109,13 +110,10 @@ export default function ProblemSection() {
         <div className="problem-sticky">
 
           {/* =================================
-              BACKGROUND
+              SPLASH CURSOR ANIMATION
           ================================= */}
 
-          <div className="background-image" />
-
-          <div className="yellow-glow glow-1" />
-          <div className="yellow-glow glow-2" />
+          <SplashCursor COLOR="#ff9f1c" style={{ position: "absolute", zIndex: 1 }} />
 
           {/* =================================
               CARDS
@@ -146,7 +144,7 @@ export default function ProblemSection() {
                 <div className="search-bar">
 
                   <span className="search-text">
-                    I'm looking for|
+                    I&apos;m looking for|
                   </span>
 
                   <span className="search-hint">
@@ -204,29 +202,29 @@ export default function ProblemSection() {
 
                 <PipelineItem
                   active
-                  title="Source"
-                  subtitle="Talent pool"
+                  title="Discovery"
+                  subtitle="Scope & Strategy"
                 />
 
                 <PipelineItem
-                  title="Reach out"
-                  subtitle="Candidates ready"
+                  title="UI/UX Design"
+                  subtitle="Figma Prototypes"
                   avatars
                 />
 
                 <PipelineItem
-                  title="Test"
-                  subtitle="1:1 Interviews"
+                  title="Development"
+                  subtitle="Web & App Engineering"
                 />
 
                 <PipelineItem
-                  title="Interview"
-                  subtitle="1:1 with a senior"
+                  title="SEO & QA"
+                  subtitle="Audit & Performance"
                 />
 
                 <PipelineItem
-                  title="Match"
-                  subtitle="Finding a fit"
+                  title="Launch"
+                  subtitle="Deployment & Growth"
                 />
 
               </div>
@@ -342,68 +340,7 @@ export default function ProblemSection() {
         }
 
 
-        /* =====================================
-           BACKGROUND
 
-           This does NOT scroll because it is
-           inside the sticky container.
-        ===================================== */
-
-        .background-image {
-          position: absolute;
-
-          inset: 0;
-
-          z-index: 0;
-
-          background-image: url(
-            "https://lemon.io/wp-content/themes/lemonn/assets/images/front-page/problem-blossom.webp"
-          );
-
-          background-size: cover;
-
-          background-position: center;
-
-          background-repeat: no-repeat;
-        }
-
-
-        /* =====================================
-           YELLOW GLOW
-        ===================================== */
-
-        .yellow-glow {
-          position: absolute;
-
-          width: 500px;
-          height: 500px;
-
-          border-radius: 50%;
-
-          background:
-            rgba(
-              240,
-              255,
-              0,
-              0.45
-            );
-
-          filter: blur(110px);
-
-          pointer-events: none;
-
-          z-index: 1;
-        }
-
-        .glow-1 {
-          left: 5%;
-          top: 30%;
-        }
-
-        .glow-2 {
-          right: 5%;
-          top: 20%;
-        }
 
 
         /* =====================================
@@ -440,13 +377,12 @@ export default function ProblemSection() {
 
           padding: 30px;
 
-          background:
-            rgba(
-              255,
-              255,
-              255,
-              0.94
-            );
+          background: rgba(255, 255, 255, 0.78);
+
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+
+          border: 1px solid rgba(255, 255, 255, 0.6);
 
           box-shadow:
             0 30px 80px
@@ -454,7 +390,7 @@ export default function ProblemSection() {
               0,
               0,
               0,
-              0.13
+              0.1
             );
 
           will-change:
@@ -519,11 +455,14 @@ export default function ProblemSection() {
         .search-container {
           width: 100%;
 
-          background: #ffffff;
+          background: rgba(255, 255, 255, 0.7);
 
           border:
             1px solid
-            #eeeeee;
+            rgba(0, 0, 0, 0.08);
+
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
         }
 
         .search-bar {
@@ -1130,7 +1069,7 @@ function Calendar() {
       </div>
 
       <h3 className="calendar-title">
-        Choose an interview date
+        Schedule a project kick-off
       </h3>
 
       <div className="weekdays">

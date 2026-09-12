@@ -5,9 +5,8 @@ import {
   ServicesSection,
   ProblemSection,
   AboutSection,
-  PortfolioSection,
-  ContactSection,
-  ProjectGallery
+  ProjectGallery,
+  FAQ
 } from "@/components/sections";
 
 
@@ -22,9 +21,9 @@ export default function Home() {
         <HeroSection />
         <ServicesSection />
         <ProblemSection />
-        <AboutSection />
         <ProjectGallery />
-        <ContactSection />
+        <AboutSection />
+        <FAQ />
       </main>
 
       {/* Footer */}

@@ -9,6 +9,7 @@ interface ServiceItem {
   subtitle: string;
   image: string;
   tint: string;
+  objectPosition?: string;
 }
 
 const services: ServiceItem[] = [
@@ -51,6 +52,7 @@ const services: ServiceItem[] = [
     subtitle: "Crafting modern, interactive Figma design prototypes.",
     image: "/images/services/ui_ux_design.png",
     tint: "bg-teal-950/70",
+    objectPosition: "object-left",
   },
 ];
 
@@ -78,7 +80,7 @@ export const ServicesSection: React.FC = () => {
 
         {/* Asymmetric 5-Card Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          
+
           {/* LEFT 2x2 GRID (4 Cards) */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {gridServices.map((service) => {
@@ -95,14 +97,13 @@ export const ServicesSection: React.FC = () => {
                   <img
                     src={service.image}
                     alt={service.displayTitle}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full h-full object-cover ${service.objectPosition || "object-center"} transition-transform duration-500 group-hover:scale-105`}
                   />
 
                   {/* HOVER OVERLAY (Translucent tint over image + title at bottom left + white bottom bar) */}
                   <div
-                    className={`absolute inset-0 ${service.tint} flex flex-col justify-between transition-opacity duration-300 ${
-                      isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
-                    }`}
+                    className={`absolute inset-0 ${service.tint} flex flex-col justify-between transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
                   >
                     {/* Upper transparent spacer */}
                     <div className="flex-1" />
@@ -151,14 +152,13 @@ export const ServicesSection: React.FC = () => {
                   <img
                     src={featuredService.image}
                     alt={featuredService.displayTitle}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full h-full object-cover ${featuredService.objectPosition || "object-center"} transition-transform duration-500 group-hover:scale-105`}
                   />
 
                   {/* HOVER OVERLAY */}
                   <div
-                    className={`absolute inset-0 ${featuredService.tint} flex flex-col justify-between transition-opacity duration-300 ${
-                      isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
-                    }`}
+                    className={`absolute inset-0 ${featuredService.tint} flex flex-col justify-between transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                      }`}
                   >
                     {/* Upper transparent spacer */}
                     <div className="flex-1" />
