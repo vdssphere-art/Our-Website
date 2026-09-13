@@ -31,6 +31,18 @@ const PROJECTS: PortfolioProject[] = [
     image: "/images/zirise/hero_mockup_2.png",
   },
   {
+    id: "vayumandal",
+    title: "Vayumandal Innovations",
+    category: "Drone Technology Platform",
+    filterTag: "web",
+    description:
+      "Full-stack website for India's indigenous drone technology startup. Featuring interactive 3D drone visualizers, custom product configurators, and an e-commerce store.",
+    tags: ["Next.js", "Three.js", "Framer Motion", "Web Platform"],
+    metrics: "15+ Pages • 100% Mobile Responsive",
+    link: "/portfolio/vayumandal",
+    image: "/images/vayumandal/vm-10.png",
+  },
+  {
     id: "saas-dashboard",
     title: "SaaS Analytics & Operations Suite",
     category: "Full-Stack Web App",
@@ -200,8 +212,9 @@ export const PortfolioGrid: React.FC = () => {
           {filteredProjects
             .filter((p) => p.id !== "zirise")
             .map((project) => (
-              <div
+              <Link
                 key={project.id}
+                href={project.link}
                 className="group rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between hover:border-black/50 hover:shadow-xl transition-all"
               >
                 <div>
@@ -244,7 +257,7 @@ export const PortfolioGrid: React.FC = () => {
                     View Details &rarr;
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
         </div>
       </div>
