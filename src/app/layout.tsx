@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import FloatingContactButtons from "@/components/ui/FloatingContactButtons";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://vds-sphere.com"),
   title: "VDS_SPHERE | Freelance Agency",
@@ -32,8 +34,9 @@ export default function RootLayout({
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
-      <body className="min-h-screen flex flex-col bg-white text-black selection:bg-black selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white text-black selection:bg-black selection:text-white relative">
         {children}
+        <FloatingContactButtons />
       </body>
     </html>
   );

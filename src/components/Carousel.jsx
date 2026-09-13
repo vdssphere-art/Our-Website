@@ -64,8 +64,8 @@ function CarouselItem({ item, index, itemWidth, round, trackItemOffset, x, trans
       }}
       whileHover={{
         scale: 1.06,
-        boxShadow: '0 0 40px rgba(230, 0, 103, 0.35), 0 0 80px rgba(230, 0, 103, 0.15)',
-        borderColor: 'rgba(230, 0, 103, 0.5)',
+        boxShadow: '0 0 40px rgba(255, 159, 28, 0.35), 0 0 80px rgba(255, 159, 28, 0.15)',
+        borderColor: 'rgba(255, 159, 28, 0.5)',
         transition: { duration: 0.35, ease: 'easeOut' }
       }}
       whileTap={{ scale: 0.97 }}
@@ -292,11 +292,11 @@ export default function Carousel({
               aria-current={activeIndex === index}
               animate={{
                 scale: activeIndex === index ? 1.4 : 1,
-                backgroundColor: activeIndex === index ? '#e60067' : '#555',
+                backgroundColor: activeIndex === index ? '#FF9F1C' : '#555',
               }}
               whileHover={{
                 scale: 1.5,
-                backgroundColor: '#e60067',
+                backgroundColor: '#FF9F1C',
               }}
               onClick={() => setPosition(loop ? index + 1 : index)}
               transition={{ type: 'spring', stiffness: 300, damping: 20 }}

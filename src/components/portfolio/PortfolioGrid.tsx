@@ -81,6 +81,11 @@ export const PortfolioGrid: React.FC = () => {
     activeFilter === "web" ||
     activeFilter === "uiux";
 
+  const showVayumandal =
+    activeFilter === "all" ||
+    activeFilter === "web" ||
+    activeFilter === "uiux";
+
   const activeMedia = CLOTHING_GALLERY[activeMediaIndex];
 
   return (
@@ -89,7 +94,7 @@ export const PortfolioGrid: React.FC = () => {
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
           {[
-            { id: "all" as const, label: "All Projects (2)" },
+            { id: "all" as const, label: "All Projects (3)" },
             { id: "ecommerce" as const, label: "E-Commerce" },
             { id: "web" as const, label: "Web Platforms" },
             { id: "mobile" as const, label: "Mobile Apps" },
@@ -121,8 +126,6 @@ export const PortfolioGrid: React.FC = () => {
               {/* Header & Meta */}
               <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-orange-100">
                 <div className="space-y-3">
-
-
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
                     Modern Clothing Brand <span className="text-[#F97316]">E-Commerce Template</span>
                   </h2>
@@ -211,19 +214,6 @@ export const PortfolioGrid: React.FC = () => {
                       className="w-full h-full object-contain sm:object-cover"
                     />
                   )}
-
-                  {/* Overlay Badge for Current Screen */}
-                  {/* <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xl p-4 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/80 text-gray-900 shadow-xl">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-2 h-2 rounded-full bg-[#F97316]" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
-                        {activeMedia.title}
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-700 font-normal leading-relaxed">
-                      {activeMedia.caption}
-                    </p>
-                  </div> */}
                 </div>
 
                 {/* Screenshot & Video Switcher Buttons */}
@@ -277,7 +267,7 @@ export const PortfolioGrid: React.FC = () => {
 
         {/* PROJECT 2: Zirise App (Flagship Mobile Case Study) */}
         {showZirise && (
-          <div>
+          <div className="mb-20">
             <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50/40 via-white to-amber-50/30 text-gray-900 border border-orange-100 shadow-xl p-8 sm:p-12 lg:p-14">
               {/* Background Glow */}
               <div
@@ -335,6 +325,76 @@ export const PortfolioGrid: React.FC = () => {
                       <img
                         src="/images/zirise/hero_mockup_2.png"
                         alt="Zirise App Mobile Preview"
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* PROJECT 3: Vayumandal Innovations (Drone Technology Platform) */}
+        {showVayumandal && (
+          <div>
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50/40 via-white to-amber-50/30 text-gray-900 border border-orange-100 shadow-xl p-8 sm:p-12 lg:p-14">
+              {/* Background Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 right-1/3 w-[500px] h-[350px] bg-gradient-to-br from-orange-100/40 to-amber-100/30 blur-3xl opacity-70 rounded-full"
+              />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                {/* Left Text */}
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF7ED] border border-[#FB923C]/40 text-[#EA580C] text-xs font-bold uppercase tracking-wider shadow-2xs">
+                    <span className="w-2 h-2 rounded-full bg-[#F97316] animate-pulse" />
+                    Featured Web & Hardware Case Study
+                  </div>
+
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                    Vayumandal Innovations — <span className="text-[#F97316]">Drone Tech Platform</span>
+                  </h2>
+
+                  <p className="text-gray-600 text-base sm:text-lg font-normal leading-relaxed">
+                    Full-stack web application & visual showcase for India's indigenous drone technology startup. Featuring interactive 3D drone visualizers, custom product configurators, defense UAV specs, and STEM education portals.
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {["Next.js", "Three.js", "Framer Motion", "Drone Tech", "Web Platform", "15+ Pages"].map(
+                      (tag, i) => (
+                        <span
+                          key={i}
+                          className="px-3 py-1 rounded-lg bg-white border border-orange-100/80 text-xs font-semibold text-gray-700 shadow-2xs"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
+                  </div>
+
+                  <div className="pt-4 flex flex-wrap items-center gap-4">
+                    <Link
+                      href="/portfolio/vayumandal"
+                      className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/20 active:scale-95 flex items-center gap-2"
+                    >
+                      <span>Read Full Case Study</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                    <span className="text-xs text-gray-500 font-mono">
+                      15+ Custom Pages • Sub-250g FPV & Defense Tech
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right Image Mockup */}
+                <div className="lg:col-span-5 flex justify-center">
+                  <Link href="/portfolio/vayumandal" className="group block relative max-w-[420px] w-full">
+                    <div className="rounded-2xl overflow-hidden border-2 border-orange-100 bg-white shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                      <img
+                        src="/images/vayumandal/vm-10.png"
+                        alt="Vayumandal Innovations Platform"
                         className="w-full h-auto object-cover"
                       />
                     </div>

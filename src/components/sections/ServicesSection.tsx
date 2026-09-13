@@ -63,17 +63,17 @@ export const ServicesSection: React.FC = () => {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section id="services" className="py-20 md:py-32 bg-black text-white border-y border-neutral-800">
+    <section id="services" className="py-20 md:py-32 bg-[#f5f5f2] text-black border-y border-[#e2e2df]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col max-w-3xl mb-12 text-center items-center mx-auto">
-          <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white bg-neutral-800 border border-neutral-700 rounded-full mb-4 shadow-sm">
+          <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#888] bg-white border border-[#ddd] rounded-full mb-4 shadow-sm">
             Services Showcase
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight mb-4">
             End-to-End Solutions
           </h2>
-          <p className="text-base sm:text-lg text-neutral-400 max-w-2xl font-normal">
+          <p className="text-base sm:text-lg text-neutral-500 max-w-2xl font-normal">
             Explore our specialized development, design, and growth capabilities. Hover over any service to view key details.
           </p>
         </div>
