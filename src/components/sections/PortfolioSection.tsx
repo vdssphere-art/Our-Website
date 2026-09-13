@@ -1,56 +1,129 @@
 import React from "react";
+import Link from "next/link";
 import { Heading, Subheading, SectionHeader } from "../ui/Typography";
 
 const projects = [
   {
-    title: "E-Commerce Experience",
-    category: "Full-Stack Web App",
-    description: "Next.js storefront with seamless checkout integration, fast filtering, and custom admin dashboard.",
+    title: "Modern Clothing Brand E-Commerce Template",
+    category: "Next.js + Tailwind CSS Storefront",
+    description:
+      "A high-fashion apparel storefront engineered with Next.js App Router and Tailwind CSS. Features dynamic lookbook carousels, responsive product grids, instant color swatches, and video reels.",
+    image: "/images/portfolio/clothing/1_hero.png",
+    link: "/portfolio/clothing-brand",
+    liveDemo: "https://dripcroc-tau.vercel.app/",
+    tags: ["Next.js", "Tailwind CSS", "TypeScript", "E-Commerce"],
   },
   {
-    title: "SaaS Analytics Dashboard",
-    category: "Web Application",
-    description: "Real-time interactive data analytics suite built with React, Tailwind CSS, and chart visualizations.",
-  },
-  {
-    title: "FinTech Mobile Interface",
-    category: "Mobile UI/UX",
-    description: "Sleek financial wallet app prototype designed for fast micro-transactions and account management.",
+    title: "Zirise App - Organic Dairy E-Commerce",
+    category: "Mobile App & UI/UX Design",
+    description:
+      "Farm-to-door organic biotic milk & fresh dairy e-commerce mobile platform with 1-click recurring subscriptions, calendar delivery controls, and real-time freshness tracking.",
+    image: "/images/zirise/hero_mockup_2.png",
+    link: "/portfolio/zirise",
+    tags: ["Mobile App", "UI/UX Design", "Figma", "E-Commerce"],
   },
 ];
 
 export const PortfolioSection: React.FC = () => {
   return (
-    <section id="portfolio" className="py-20 md:py-28 border-b border-slate-200">
+    <section id="portfolio" className="py-20 md:py-28 border-b border-slate-200 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           badge="Featured Projects"
-          title="Recent Client Work"
-          subtitle="Explore some of the scalable applications and digital experiences crafted by VDS_SPHERE."
+          title="Recent Flagship Work"
+          subtitle="Explore some of the high-impact web platforms, mobile applications, and digital experiences crafted by VDS_SPHERE."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group rounded-2xl bg-white border border-slate-200 p-6 flex flex-col justify-between hover:border-blue-400 transition-all shadow-sm hover:shadow-md"
+              className="group rounded-3xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-black/50 hover:shadow-xl transition-all"
             >
               <div>
-                <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 inline-block mb-4">
-                  {project.category}
-                </span>
-                <Heading level={3} size="md" className="mb-2 group-hover:text-blue-600 transition-colors">
-                  {project.title}
-                </Heading>
-                <Subheading className="text-sm">
-                  {project.description}
-                </Subheading>
+                {/* Thumbnail Preview */}
+                <Link href={project.link} className="block relative aspect-[16/10] overflow-hidden bg-black">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-bold text-gray-900 shadow-sm">
+                    {project.category}
+                  </div>
+                </Link>
+
+                {/* Content */}
+                <div className="p-6 sm:p-8">
+                  <Heading level={3} size="md" className="mb-3 group-hover:text-black transition-colors font-bold">
+                    <Link href={project.link}>{project.title}</Link>
+                  </Heading>
+                  <Subheading className="text-sm leading-relaxed text-gray-600 mb-6">
+                    {project.description}
+                  </Subheading>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-gray-700"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-slate-200 flex items-center text-xs font-semibold text-blue-600 group-hover:translate-x-1 transition-transform">
-                View Case Study &rarr;
+
+              {/* Bottom Actions */}
+              <div className="px-6 sm:px-8 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <Link
+                  href={project.link}
+                  className="text-xs sm:text-sm font-bold text-black group-hover:translate-x-1 transition-transform flex items-center gap-1.5"
+                >
+                  <span>View Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </Link>
+
+                {project.liveDemo && (
+                  <a
+                    href={project.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-orange-600 hover:text-orange-700 flex items-center gap-1"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                )}
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-black text-white font-bold text-sm hover:bg-gray-800 transition-all shadow-md active:scale-95"
+          >
+            <span>Explore Full Portfolio</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
       </div>
     </section>

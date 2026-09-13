@@ -3,107 +3,85 @@
 import React, { useState } from "react";
 import Link from "next/link";
 
-interface PortfolioProject {
+interface GalleryItem {
   id: string;
   title: string;
-  category: string;
-  filterTag: "mobile" | "ecommerce" | "web" | "uiux";
-  description: string;
-  tags: string[];
-  metrics: string;
-  link: string;
-  featured?: boolean;
-  image: string;
+  type: "image" | "video";
+  src: string;
+  caption: string;
 }
 
-const PROJECTS: PortfolioProject[] = [
+const CLOTHING_GALLERY: GalleryItem[] = [
   {
-    id: "zirise",
-    title: "Zirise App - Organic Dairy E-Commerce",
-    category: "Mobile App & UI/UX Design",
-    filterTag: "mobile",
-    description:
-      "Farm-to-door organic biotic milk & fresh dairy e-commerce mobile platform with 1-click recurring subscriptions, calendar delivery controls, and real-time freshness tracking.",
-    tags: ["Mobile App", "E-Commerce", "UI/UX Design", "Figma", "12 Weeks"],
-    metrics: "94% Monthly Retention • 3.2s Fast Checkout",
-    link: "/portfolio/zirise",
-    featured: true,
-    image: "/images/zirise/hero_mockup_2.png",
+    id: "hero",
+    title: "1. Hero & Lookbook",
+    type: "image",
+    src: "/images/portfolio/clothing/1_hero.png",
+    caption:
+      "High-contrast apparel aesthetic featuring high-fashion photography, interactive lookbook switcher, and real-time announcement marquee.",
   },
   {
-    id: "saas-dashboard",
-    title: "SaaS Analytics & Operations Suite",
-    category: "Full-Stack Web App",
-    filterTag: "web",
-    description:
-      "Real-time interactive business intelligence portal with low-latency telemetry streaming, custom chart builders, and granular role permissions.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Data Viz"],
-    metrics: "10k+ Daily Active Users • 99.99% Uptime",
-    link: "#",
-    image: "/images/projects/project-1.jpg",
+    id: "catalog",
+    title: "2. Fresh Fits Catalog",
+    type: "image",
+    src: "/images/portfolio/clothing/2_catalog.png",
+    caption:
+      "Structured e-commerce product grid with dynamic color swatches, hover model previews, and instant pricing badges.",
   },
   {
-    id: "fintech-wallet",
-    title: "FinTech Neo-Banking & Multi-Currency Cards",
-    category: "Mobile Application",
-    filterTag: "mobile",
-    description:
-      "Sleek financial interface engineered for cross-border merchant payments, instant virtual credit card issuance, and automated yield savings.",
-    tags: ["FinTech", "Mobile UI", "React Native", "Security"],
-    metrics: "$12M+ Monthly Volume Processed",
-    link: "#",
-    image: "/images/projects/project-2.jpg",
+    id: "feature",
+    title: "3. Women's Spotlight",
+    type: "image",
+    src: "/images/portfolio/clothing/3_feature.png",
+    caption:
+      "Split-screen editorial feature banner highlighting seasonal hero pieces with quick price point callouts.",
   },
   {
-    id: "cloud-portal",
-    title: "Nexus Cloud Infrastructure Orchestrator",
-    category: "Cloud Web Platform",
-    filterTag: "web",
-    description:
-      "Enterprise multi-cloud management dashboard simplifying Kubernetes cluster deployments, cost optimization, and automated health checks.",
-    tags: ["Cloud Infra", "DevOps", "Next.js", "GraphQL"],
-    metrics: "40% Server Cost Reduction",
-    link: "#",
-    image: "/images/projects/project-3.jpg",
+    id: "video",
+    title: "4. Video Reel Banner",
+    type: "video",
+    src: "/videos/portfolio/clothing_preview.mp4",
+    caption:
+      "Seamless 6-second video loop section creating an immersive, high-end runway atmosphere directly on the storefront.",
   },
   {
-    id: "aura-health",
-    title: "Aura Health & Telemedicine Platform",
-    category: "Mobile Health UX",
-    filterTag: "uiux",
-    description:
-      "Empathetic patient-first mobile experience connecting patients to verified practitioners with encrypted video consultations and digital prescriptions.",
-    tags: ["HealthTech", "UI/UX System", "Mobile Design"],
-    metrics: "4.8 App Rating • 50k+ Consultations",
-    link: "#",
-    image: "/images/projects/project-4.jpg",
+    id: "values",
+    title: "5. Brand Values",
+    type: "image",
+    src: "/images/portfolio/clothing/4_values.png",
+    caption:
+      "Interactive cards conveying brand ethos: premium materials, timeless design silhouettes, and sustainable manufacturing practices.",
   },
   {
-    id: "echo-ai",
-    title: "Echo AI Content Creation Studio",
-    category: "AI & Web Application",
-    filterTag: "web",
-    description:
-      "Next-generation multimodal generative AI suite helping marketing teams ideate, generate, and publish localized copywriting and brand imagery.",
-    tags: ["Generative AI", "Web App", "FastAPI", "React"],
-    metrics: "5x Content Velocity Boost",
-    link: "#",
-    image: "/images/projects/project-5.jpg",
+    id: "editorial",
+    title: "6. Style Journal",
+    type: "image",
+    src: "/images/portfolio/clothing/5_editorial.png",
+    caption:
+      "Content-driven editorial journal designed to elevate brand authority, boost SEO, and drive higher organic customer retention.",
   },
 ];
 
 export const PortfolioGrid: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<
-    "all" | "mobile" | "ecommerce" | "web" | "uiux"
+    "all" | "ecommerce" | "web" | "mobile" | "uiux"
   >("all");
 
-  const filteredProjects = PROJECTS.filter((project) => {
-    if (activeFilter === "all") return true;
-    if (activeFilter === "ecommerce") {
-      return project.filterTag === "ecommerce" || project.id === "zirise";
-    }
-    return project.filterTag === activeFilter;
-  });
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
+
+  const showZirise =
+    activeFilter === "all" ||
+    activeFilter === "mobile" ||
+    activeFilter === "ecommerce" ||
+    activeFilter === "uiux";
+
+  const showClothing =
+    activeFilter === "all" ||
+    activeFilter === "ecommerce" ||
+    activeFilter === "web" ||
+    activeFilter === "uiux";
+
+  const activeMedia = CLOTHING_GALLERY[activeMediaIndex];
 
   return (
     <section className="py-16 md:py-24 bg-white">
@@ -111,43 +89,215 @@ export const PortfolioGrid: React.FC = () => {
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
           {[
-            { id: "all" as const, label: "All Projects" },
-            { id: "mobile" as const, label: "Mobile Apps" },
+            { id: "all" as const, label: "All Projects (2)" },
             { id: "ecommerce" as const, label: "E-Commerce" },
             { id: "web" as const, label: "Web Platforms" },
+            { id: "mobile" as const, label: "Mobile Apps" },
             { id: "uiux" as const, label: "UI/UX Design Systems" },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveFilter(tab.id)}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                activeFilter === tab.id
-                  ? "bg-black text-white shadow-md"
-                  : "bg-slate-50 text-gray-700 hover:bg-slate-100 border border-slate-200"
-              }`}
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${activeFilter === tab.id
+                ? "bg-[#F97316] text-white shadow-md shadow-orange-500/20"
+                : "bg-orange-50/40 text-gray-700 hover:bg-orange-100/50 border border-orange-100"
+                }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        {/* Featured Case Study Spotlight (Zirise App) */}
-        {PROJECTS.find((p) => p.id === "zirise" && (activeFilter === "all" || activeFilter === "mobile" || activeFilter === "ecommerce")) && (
-          <div className="mb-14">
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white border border-gray-800 shadow-2xl p-8 sm:p-12 lg:p-14">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                {/* Left Text */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F97316]/20 border border-[#F97316]/40 text-[#FB923C] text-xs font-bold uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-[#F97316] animate-pulse" />
-                    Featured Flagship Case Study
-                  </div>
+        {/* PROJECT 1: Modern Clothing Brand Template (Light Theme with Orange Shades) */}
+        {showClothing && (
+          <div className="mb-20">
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50/60 via-white to-amber-50/30 text-gray-900 border border-orange-100/90 shadow-xl p-6 sm:p-10 lg:p-12">
+              {/* Background Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 right-0 w-[500px] h-[350px] bg-gradient-to-br from-orange-200/30 to-amber-100/20 blur-3xl opacity-70 rounded-full"
+              />
 
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                    Zirise App — Organic Dairy & Grocery Mobile Platform
+              {/* Header & Meta */}
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-orange-100">
+                <div className="space-y-3">
+
+
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                    Modern Clothing Brand <span className="text-[#F97316]">E-Commerce Template</span>
                   </h2>
 
-                  <p className="text-gray-300 text-base sm:text-lg font-normal leading-relaxed">
+                  <p className="text-gray-600 text-base sm:text-lg max-w-3xl leading-relaxed font-normal">
+                    A high-fashion apparel storefront engineered with Next.js App Router and Tailwind CSS. Features dynamic lookbook carousels, responsive product grids, instant color swatches, embedded video reels, and an editorial journal.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href="https://dripcroc-tau.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/20 active:scale-95 flex items-center gap-2"
+                  >
+                    <span>Launch Live Website</span>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+
+                  <Link
+                    href="/portfolio/clothing-brand"
+                    className="px-6 py-3.5 rounded-xl bg-white hover:bg-orange-50/50 border border-gray-200 text-gray-900 font-bold text-sm transition-all shadow-xs active:scale-95 flex items-center gap-2"
+                  >
+                    <span>View Showcase</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </div>
+              </div>
+
+              {/* Tags & Performance Badge */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 py-6 border-b border-orange-100 text-xs">
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Next.js App Router",
+                    "Tailwind CSS",
+                    "TypeScript",
+                    "Framer Motion",
+                    "E-Commerce",
+                    "Responsive UX",
+                    "Video Showcase",
+                  ].map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 rounded-lg bg-white border border-orange-100/80 font-semibold text-gray-700 shadow-2xs"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Showcase Media Viewer */}
+              <div className="relative z-10 mt-8 space-y-6">
+                {/* Main Media Preview Box */}
+                <div className="relative rounded-2xl overflow-hidden bg-slate-950 border border-gray-200 shadow-xl aspect-[16/9] sm:aspect-[16/9.5] max-h-[640px] flex items-center justify-center">
+                  {activeMedia.type === "video" ? (
+                    <video
+                      key={activeMedia.src}
+                      src={activeMedia.src}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      key={activeMedia.src}
+                      src={activeMedia.src}
+                      alt={activeMedia.title}
+                      className="w-full h-full object-contain sm:object-cover"
+                    />
+                  )}
+
+                  {/* Overlay Badge for Current Screen */}
+                  {/* <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xl p-4 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200/80 text-gray-900 shadow-xl">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="w-2 h-2 rounded-full bg-[#F97316]" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                        {activeMedia.title}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-gray-700 font-normal leading-relaxed">
+                      {activeMedia.caption}
+                    </p>
+                  </div> */}
+                </div>
+
+                {/* Screenshot & Video Switcher Buttons */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                  {CLOTHING_GALLERY.map((item, index) => {
+                    const isActive = activeMediaIndex === index;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveMediaIndex(index)}
+                        className={`group text-left p-3 rounded-xl border transition-all ${isActive
+                          ? "bg-white border-[#F97316] ring-2 ring-orange-500/30 shadow-md"
+                          : "bg-white/80 border-gray-200/80 hover:bg-white hover:border-orange-200 shadow-2xs"
+                          }`}
+                      >
+                        <div className="relative rounded-lg overflow-hidden aspect-video bg-slate-900 mb-2 border border-gray-100">
+                          {item.type === "video" ? (
+                            <div className="w-full h-full flex items-center justify-center bg-gray-900 text-[#F97316]">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                              >
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                              </svg>
+                            </div>
+                          ) : (
+                            <img
+                              src={item.src}
+                              alt={item.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            />
+                          )}
+                        </div>
+                        <div
+                          className={`text-xs font-semibold truncate ${isActive ? "text-[#EA580C]" : "text-gray-700 group-hover:text-gray-900"
+                            }`}
+                        >
+                          {item.title}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* PROJECT 2: Zirise App (Flagship Mobile Case Study) */}
+        {showZirise && (
+          <div>
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-50/40 via-white to-amber-50/30 text-gray-900 border border-orange-100 shadow-xl p-8 sm:p-12 lg:p-14">
+              {/* Background Glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 left-1/3 w-[500px] h-[350px] bg-gradient-to-br from-orange-100/40 to-amber-100/30 blur-3xl opacity-70 rounded-full"
+              />
+
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                {/* Left Text */}
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF7ED] border border-[#FB923C]/40 text-[#EA580C] text-xs font-bold uppercase tracking-wider shadow-2xs">
+                    <span className="w-2 h-2 rounded-full bg-[#F97316] animate-pulse" />
+                    Featured Mobile App Case Study
+                  </div>
+
+                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                    Zirise App — <span className="text-[#F97316]">Organic Dairy & Grocery Mobile Platform</span>
+                  </h2>
+
+                  <p className="text-gray-600 text-base sm:text-lg font-normal leading-relaxed">
                     A comprehensive end-to-end design and frontend engineering initiative. Featuring a custom subscription scheduler, 1-click checkout, farm provenance transparency, and full 12-week design thinking execution.
                   </p>
 
@@ -156,7 +306,7 @@ export const PortfolioGrid: React.FC = () => {
                       (tag, i) => (
                         <span
                           key={i}
-                          className="px-3 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-semibold text-gray-200"
+                          className="px-3 py-1 rounded-lg bg-white border border-orange-100/80 text-xs font-semibold text-gray-700 shadow-2xs"
                         >
                           {tag}
                         </span>
@@ -167,12 +317,12 @@ export const PortfolioGrid: React.FC = () => {
                   <div className="pt-4 flex flex-wrap items-center gap-4">
                     <Link
                       href="/portfolio/zirise"
-                      className="px-6 py-3.5 rounded-xl bg-white text-black font-bold text-sm hover:bg-gray-200 transition-all shadow-lg active:scale-95 flex items-center gap-2"
+                      className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#F97316] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-bold text-sm transition-all shadow-lg shadow-orange-500/20 active:scale-95 flex items-center gap-2"
                     >
                       <span>Read Full Case Study</span>
                       <span aria-hidden="true">&rarr;</span>
                     </Link>
-                    <span className="text-xs text-gray-400 font-mono">
+                    <span className="text-xs text-gray-500 font-mono">
                       Impact: 94% Retention • 3.2s Fast Order Flow
                     </span>
                   </div>
@@ -181,7 +331,7 @@ export const PortfolioGrid: React.FC = () => {
                 {/* Right Image Mockup */}
                 <div className="lg:col-span-5 flex justify-center">
                   <Link href="/portfolio/zirise" className="group block relative max-w-[280px]">
-                    <div className="rounded-[36px] overflow-hidden border-4 border-gray-700 bg-black shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                    <div className="rounded-[36px] overflow-hidden border-4 border-orange-100 bg-white shadow-2xl group-hover:scale-105 transition-transform duration-500">
                       <img
                         src="/images/zirise/hero_mockup_2.png"
                         alt="Zirise App Mobile Preview"
@@ -194,59 +344,6 @@ export const PortfolioGrid: React.FC = () => {
             </div>
           </div>
         )}
-
-        {/* Regular Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects
-            .filter((p) => p.id !== "zirise")
-            .map((project) => (
-              <div
-                key={project.id}
-                className="group rounded-3xl bg-white border border-gray-200 p-6 flex flex-col justify-between hover:border-black/50 hover:shadow-xl transition-all"
-              >
-                <div>
-                  {/* Thumbnail */}
-                  <div className="relative rounded-2xl overflow-hidden bg-slate-100 aspect-video mb-6 border border-gray-100">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-bold text-gray-900 shadow-2xs">
-                      {project.category}
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-black transition-colors mb-2">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-600 leading-relaxed font-normal mb-4">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.tags.map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-semibold text-gray-700"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-gray-500">{project.metrics}</span>
-                  <span className="font-bold text-black flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    View Details &rarr;
-                  </span>
-                </div>
-              </div>
-            ))}
-        </div>
       </div>
     </section>
   );

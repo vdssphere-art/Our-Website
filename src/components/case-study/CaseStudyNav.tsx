@@ -66,26 +66,26 @@ export const CaseStudyNav: React.FC = () => {
           {/* Next Case Study Preview Card */}
           <div className="rounded-3xl bg-gray-900 border border-gray-800 p-8 flex flex-col justify-between hover:border-gray-700 transition-all group">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-400">
                 Next Case Study
               </span>
               <h3 className="text-2xl font-bold text-white mt-2 group-hover:text-orange-400 transition-colors">
-                FinTech Multi-Currency Wallet & Cards
+                Modern Clothing Brand E-Commerce Template
               </h3>
               <p className="text-sm text-gray-400 mt-2 leading-relaxed">
-                A sleek neo-banking mobile interface engineered for instant cross-border settlement, virtual cards, and automated treasury yields.
+                A high-fashion apparel storefront built with Next.js App Router & Tailwind CSS, featuring dynamic lookbooks, instant swatches, and video reels.
               </p>
             </div>
 
             <div className="pt-6 mt-6 border-t border-gray-800 flex items-center justify-between">
               <Link
-                href="/portfolio"
+                href="/portfolio/clothing-brand"
                 className="text-sm font-semibold text-white group-hover:text-orange-400 flex items-center gap-2 transition-colors"
               >
-                <span>Explore More Work</span>
+                <span>Read Case Study</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
-              <span className="text-xs text-gray-400">Mobile UI/UX • Fintech</span>
+              <span className="text-xs text-gray-400">Next.js • Tailwind CSS • E-Commerce</span>
             </div>
           </div>
 
