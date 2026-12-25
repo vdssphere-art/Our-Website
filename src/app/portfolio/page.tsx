@@ -7,9 +7,19 @@ import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { ContactSection } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Case Studies | VDS_SPHERE Freelance Agency",
+  title: "Portfolio & Case Studies",
   description:
-    "Explore case studies and digital products built by VDS_SPHERE — spanning mobile applications, web platforms, and design systems.",
+    "Explore case studies and digital products built by VDS Sphere — spanning web platforms and mobile applications.",
+  alternates: {
+    canonical: "/portfolio",
+  },
+  openGraph: {
+    title: "Portfolio & Case Studies | VDS Sphere",
+    description:
+      "Explore case studies and digital products built by VDS Sphere — spanning web platforms and mobile applications.",
+    url: "/portfolio",
+    type: "website",
+  },
 };
 
 export default function PortfolioPage() {

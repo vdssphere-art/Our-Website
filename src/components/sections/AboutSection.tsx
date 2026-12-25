@@ -2,6 +2,7 @@
 
 import React from "react";
 import { SectionHeader } from "../ui/Typography";
+import { InquiryForm } from "../ui/InquiryForm";
 import Particles from "../Particles";
 import Carousel from "../Carousel";
 import { FiZap, FiLayers, FiMessageCircle } from "react-icons/fi";
@@ -29,7 +30,7 @@ const aboutItems = [
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="relative py-20 md:py-28 border-b border-neutral-800 bg-black text-white overflow-hidden" style={{ backgroundColor: "#000000" }}>
+    <section id="about" className="relative py-20 md:py-28 border-b border-neutral-800 bg-black text-white overflow-hidden scroll-mt-16" style={{ backgroundColor: "#000000" }}>
       {/* Background Particles canvas */}
       <div className="absolute inset-0 pointer-events-none z-0 bg-black">
         <Particles
@@ -51,7 +52,7 @@ export const AboutSection: React.FC = () => {
         <SectionHeader
           badge="About VDS_SPHERE"
           title={<span className="text-white">Empowering Brands With High-Caliber Freelance Talent</span>}
-          subtitle={<span className="text-neutral-300"></span>}
+          subtitle={<span className="text-neutral-300">A lean, senior freelance team delivering production-grade web, mobile, and design work — without agency overhead.</span>}
         />
 
         {/* Side-by-side: Carousel (left) + Contact Form (right) */}
@@ -71,7 +72,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           {/* Right — Contact Form */}
-          <div id="contact" className="flex flex-col justify-center">
+          <div id="contact" className="flex flex-col justify-center scroll-mt-20">
             <div className="mb-6">
               <span className="inline-block px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white bg-neutral-800 border border-neutral-700 rounded-full mb-4 shadow-sm">
                 Get In Touch
@@ -84,50 +85,7 @@ export const AboutSection: React.FC = () => {
               </p>
             </div>
 
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="p-6 sm:p-8 rounded-2xl bg-black/60 backdrop-blur-md border border-neutral-800 text-left space-y-5 shadow-lg"
-            >
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. John Doe"
-                  className="w-full px-4 py-3 rounded-lg bg-neutral-900/50 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  placeholder="john@example.com"
-                  className="w-full px-4 py-3 rounded-lg bg-neutral-900/50 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-300 uppercase tracking-wider mb-2">
-                  Project Details
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Tell us about your project requirements..."
-                  className="w-full px-4 py-3 rounded-lg bg-neutral-900/50 border border-neutral-700 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3.5 rounded-lg text-sm font-bold text-white bg-black border border-white hover:bg-white hover:text-black transition-all shadow-lg active:scale-95"
-              >
-                Send Inquiry
-              </button>
-            </form>
+            <InquiryForm />
           </div>
         </div>
       </div>

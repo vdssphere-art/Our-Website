@@ -2,17 +2,20 @@
 
 import React, { useState } from "react";
 import { Mail, Check, ArrowRight, Sparkles } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const BlogNewsletter: React.FC = () => {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [draftUrl, setDraftUrl] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
-      setEmail("");
-    }
+    if (!email.trim()) return;
+    const subject = "VDS_SPHERE Dispatch Subscription";
+    const body = `Please add ${email.trim()} to the VDS_SPHERE Dispatch mailing list.`;
+    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraftUrl(url);
+    window.location.assign(url);
   };
 
   return (
@@ -37,10 +40,18 @@ export const BlogNewsletter: React.FC = () => {
           Get curated engineering deep dives, design system breakdowns, and startup tech stack blueprints straight to your inbox. No spam, ever.
         </p>
 
-        {subscribed ? (
-          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-semibold animate-fade-in">
-            <Check className="w-4 h-4 text-emerald-400" />
-            <span>Thank you for subscribing! You're on the list.</span>
+        {draftUrl ? (
+          <div className="inline-flex flex-col items-center gap-3 px-5 py-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-semibold animate-fade-in">
+            <span className="inline-flex items-center gap-2">
+              <Check className="w-4 h-4 text-emerald-400" />
+              <span>Your subscription email draft is ready</span>
+            </span>
+            <a
+              href={draftUrl}
+              className="text-xs text-white underline underline-offset-4 hover:text-emerald-200"
+            >
+              Open email draft again
+            </a>
           </div>
         ) : (
           <form

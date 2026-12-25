@@ -6,9 +6,25 @@ import { Footer } from "@/components/layout/Footer";
 import { ContactSection } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Modern Clothing Brand E-Commerce Template | Next.js & Tailwind CSS Showcase | VDS_SPHERE",
+  title: "Clothing Brand E-Commerce Template",
   description:
-    "High-fashion apparel storefront built with Next.js App Router and Tailwind CSS. Features dynamic lookbook carousels, responsive product grids, instant color swatches, embedded video reels, and an editorial journal.",
+    "High-fashion apparel storefront built with Next.js App Router and Tailwind CSS. Features dynamic lookbook carousels, responsive product grids, instant color swatches, and video reels.",
+  alternates: {
+    canonical: "/portfolio/clothing-brand",
+  },
+  openGraph: {
+    title: "Clothing Brand E-Commerce Template | VDS Sphere",
+    description:
+      "High-fashion apparel storefront built with Next.js App Router and Tailwind CSS.",
+    url: "/portfolio/clothing-brand",
+    type: "article",
+    images: [
+      {
+        url: "/images/portfolio/clothing/1_hero.png",
+        alt: "Modern Clothing Brand E-Commerce Template",
+      },
+    ],
+  },
 };
 
 const FEATURES = [
@@ -323,10 +339,10 @@ export default function ClothingBrandCaseStudyPage() {
                     Featured Case Study
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mt-2 group-hover:text-[#EA580C] transition-colors">
-                    Zirise App — Organic Dairy E-Commerce
+                    Zirise App — Mobile E-Commerce Platform
                   </h3>
                   <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-                    Explore our 12-week design thinking and mobile development case study for the farm-to-door dairy subscription app.
+                    Explore our design thinking and mobile development case study for the Zirise e-commerce app with curated collections and Razorpay checkout.
                   </p>
                 </div>
 

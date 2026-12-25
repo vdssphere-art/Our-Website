@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { TableOfContentsItem } from "@/types/blog";
-import { ListCollapse, Bookmark } from "lucide-react";
+import { ListCollapse } from "lucide-react";
 
 interface BlogTableOfContentsProps {
   items: TableOfContentsItem[];

@@ -12,13 +12,17 @@ import { getAllBlogs, getFeaturedBlog, getAllCategories } from "@/data/blogs";
 import { ContactSection } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Blogs & Engineering Insights | VDS_SPHERE Freelance Agency",
+  title: "Blogs & Engineering Insights",
   description:
-    "Explore engineering blueprints, UI/UX design case studies, performance optimization guides, and digital product strategy by VDS_SPHERE.",
+    "Explore engineering blueprints, UI/UX design case studies, performance optimization guides, and digital product strategy by VDS Sphere.",
+  alternates: {
+    canonical: "/blogs",
+  },
   openGraph: {
-    title: "Blogs & Engineering Insights | VDS_SPHERE",
+    title: "Blogs & Engineering Insights | VDS Sphere",
     description:
-      "Deep dives into high-performance web systems, mobile architectures, and modern product design by VDS_SPHERE.",
+      "Deep dives into high-performance web systems, mobile architectures, and modern product design by VDS Sphere.",
+    url: "/blogs",
     type: "website",
   },
 };

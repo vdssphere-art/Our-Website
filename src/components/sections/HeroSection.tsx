@@ -59,28 +59,34 @@ export const HeroSection: React.FC = () => {
 
       {/* Giant Typography Block */}
       <div className="relative z-10 max-w-[95vw] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Line 1 — filled black by default, outlined (stroked) on hover */}
-        <h1
-          className={`hero-text-giant text-black ${isHovered ? "hero-text-outlined-active" : ""
+        <h1 className="m-0">
+          <span className="block text-xs sm:text-sm font-bold tracking-[0.28em] uppercase text-slate-600 mb-3 sm:mb-4">
+            VDS Sphere
+          </span>
+          {/* Line 1 — filled black by default, outlined (stroked) on hover */}
+          <span
+            className={`block hero-text-giant text-black ${
+              isHovered ? "hero-text-outlined-active" : ""
             }`}
-        >
-          Digital Agency
+          >
+            Digital Agency
+          </span>
+          {/* Line 2 — outlined by default, filled black on hover */}
+          <span
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            className={`block hero-text-giant hero-text-outlined cursor-default mt-1 sm:mt-2 ${
+              isHovered ? "!text-black" : ""
+            }`}
+            style={
+              isHovered
+                ? { WebkitTextStrokeColor: "transparent" }
+                : undefined
+            }
+          >
+            &amp; Developers
+          </span>
         </h1>
-
-        {/* Line 2 — outlined by default, filled black on hover */}
-        <p
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          className={`hero-text-giant hero-text-outlined cursor-default mt-1 sm:mt-2 ${isHovered ? "!text-black" : ""
-            }`}
-          style={
-            isHovered
-              ? { WebkitTextStrokeColor: "transparent" }
-              : undefined
-          }
-        >
-          & Developers
-        </p>
       </div>
     </section>
   );

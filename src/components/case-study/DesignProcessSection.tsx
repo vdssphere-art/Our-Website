@@ -6,21 +6,21 @@ const PROCESS_STEPS = [
     title: "Empathize",
     icon: "/images/zirise/icon_empathize.svg",
     items: ["User Research", "User Interviews", "Competitor & Entrant Analysis"],
-    description: "Conducted 18 in-depth interviews with daily dairy buyers to understand morning routines and pain points.",
+    description: "Researched mobile shopper behavior to simplify product discovery, cart updates, and checkout.",
   },
   {
     step: "02",
     title: "Define",
     icon: "/images/zirise/icon_define.svg",
     items: ["User Personas", "User Journey Maps", "Goal Statements", "Empathy Maps"],
-    description: "Mapped out core recurring subscription anxiety, delivery tracking friction, and trust factors.",
+    description: "Mapped product discovery journeys, discount visibility, and key checkout drop-off points.",
   },
   {
     step: "03",
     title: "Ideate",
     icon: "/images/zirise/icon_ideate.svg",
     items: ["Brainstorming", "Card Sorting", "Information Architecture", "User Flows"],
-    description: "Structured an agile 3-step checkout and effortless calendar scheduling system.",
+    description: "Structured curated collections, transparent bill details, and a smooth Razorpay payment flow.",
   },
   {
     step: "04",
@@ -34,7 +34,7 @@ const PROCESS_STEPS = [
     title: "Test",
     icon: "/images/zirise/icon_test.svg",
     items: ["Usability Testing", "Survey Insights", "Iterative Improvements"],
-    description: "Ran moderated task-completion tests achieving a 96% first-time subscription success rate.",
+    description: "Refined bag clarity, sort/filter interactions, and checkout usability based on feedback.",
   },
 ];
 

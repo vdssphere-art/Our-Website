@@ -56,13 +56,17 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${post.title} | VDS_SPHERE Blog`,
+    title: post.title,
     description: post.subtitle || post.excerpt,
     keywords: post.tags,
     authors: [{ name: post.author.name }],
+    alternates: {
+      canonical: `/blogs/${post.slug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.subtitle || post.excerpt,
+      url: `/blogs/${post.slug}`,
       type: "article",
       publishedTime: post.date,
       authors: [post.author.name],
@@ -327,7 +331,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     Need high-performance software engineered for your startup?
                   </h4>
                   <p className="text-xs text-gray-400 leading-relaxed">
-                    We architect scalable web apps, mobile solutions, and custom cloud systems. Let's discuss your project.
+                    We architect scalable web apps, mobile solutions, and custom cloud systems. Let&apos;s discuss your project.
                   </p>
                   <Link
                     href="/#contact"

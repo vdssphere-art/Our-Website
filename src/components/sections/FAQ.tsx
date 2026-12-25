@@ -4,14 +4,42 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 
-const faqQuestions = [
-  "How do I create a website with Squarespace?",
-  "Do I need to know how to code to build a website?",
-  "What is a website builder and which one is best for me?",
-  "How much does it cost to create a website?",
-  "Can I get a custom domain name for my website?",
-  "How can I offer services with my Squarespace website?",
-  "Can I sell products online with a Squarespace website?"
+const faqs = [
+  {
+    question: "What kind of projects does VDS_SPHERE take on?",
+    answer:
+      "We design and build web applications, mobile apps, e-commerce storefronts, UI/UX design systems, and custom software. From a focused landing page to a full product build, we scope each engagement around your goals.",
+  },
+  {
+    question: "How do we get started and what is the process?",
+    answer:
+      "Share your idea through the contact form and we'll schedule a free discovery call. From there we define scope, milestones, and timeline, then move into design, development, testing, and launch with direct communication throughout.",
+  },
+  {
+    question: "How long does a typical project take?",
+    answer:
+      "A marketing site or landing page usually takes 1–3 weeks, a custom web application 6–12 weeks, and a mobile product 10–16 weeks. We confirm a realistic delivery schedule before any work begins.",
+  },
+  {
+    question: "What technologies do you work with?",
+    answer:
+      "Our core stack includes Next.js, React, TypeScript, Tailwind CSS, Node.js, and React Native. We choose tools based on what is best for scalability, performance, and long-term maintainability rather than trends.",
+  },
+  {
+    question: "How much does it cost to work with VDS_SPHERE?",
+    answer:
+      "Pricing depends on scope, complexity, and timelines. We offer fixed-price project quotes as well as flexible monthly retainers for ongoing design and engineering support, with transparent milestones and no hidden fees.",
+  },
+  {
+    question: "Do I own the code and design files when the project ends?",
+    answer:
+      "Yes. Upon final payment, you receive full ownership of the source code, design assets, and documentation, along with a clean handoff so your team can maintain or extend the product independently.",
+  },
+  {
+    question: "Do you provide support after launch?",
+    answer:
+      "Every build includes a post-launch warranty period for bug fixes. We also offer optional maintenance and growth retainers covering updates, performance tuning, SEO, and new feature development.",
+  },
 ];
 
 export default function FAQSection() {
@@ -26,6 +54,7 @@ export default function FAQSection() {
         {/* Main Header Accordion */}
         <button
           onClick={() => setIsMainExpanded(!isMainExpanded)}
+          aria-expanded={isMainExpanded}
           className="w-full flex justify-between items-start md:items-center py-8 group"
         >
           <h2 className="text-4xl md:text-5xl font-normal tracking-tight">
@@ -47,17 +76,17 @@ export default function FAQSection() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} // Smooth ease-out
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
               <div className="flex flex-col md:flex-row w-full pb-16">
                 {/* Left empty column to push questions to the right on desktop */}
                 <div className="hidden md:block md:w-1/2"></div>
-                
+
                 {/* Right column with the list of questions */}
                 <div className="w-full md:w-1/2 flex flex-col">
-                  {faqQuestions.map((question, idx) => (
-                    <SubFAQItem key={idx} question={question} />
+                  {faqs.map(({ question, answer }) => (
+                    <SubFAQItem key={question} question={question} answer={answer} />
                   ))}
                 </div>
               </div>
@@ -70,13 +99,14 @@ export default function FAQSection() {
 }
 
 // Separate component for the nested individual questions
-function SubFAQItem({ question }: { question: string }) {
+function SubFAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="border-t border-[#333] w-full">
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
         className="w-full flex justify-between items-center py-6 text-left hover:text-gray-300 transition-colors"
       >
         <span className="text-lg md:text-xl font-medium pr-8">
@@ -91,7 +121,6 @@ function SubFAQItem({ question }: { question: string }) {
         </div>
       </button>
 
-      {/* Optional: Add content expansion for the sub-questions here */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -102,7 +131,7 @@ function SubFAQItem({ question }: { question: string }) {
             className="overflow-hidden"
           >
             <p className="pb-6 text-gray-400 text-base leading-relaxed">
-              This is the placeholder answer for &quot;{question}&quot;. You can populate this with the actual content later.
+              {answer}
             </p>
           </motion.div>
         )}

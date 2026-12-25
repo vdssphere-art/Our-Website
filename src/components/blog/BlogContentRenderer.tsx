@@ -246,7 +246,7 @@ export const BlogContentRenderer: React.FC<BlogContentRendererProps> = ({
               >
                 <Quote className="absolute top-4 right-4 w-12 h-12 text-gray-200/60 pointer-events-none" />
                 <blockquote className="text-lg sm:text-xl font-medium text-gray-900 italic leading-relaxed mb-4">
-                  "{block.quote}"
+                  &quot;{block.quote}&quot;
                 </blockquote>
                 {block.author && (
                   <figcaption className="text-xs sm:text-sm font-semibold text-gray-600">

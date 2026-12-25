@@ -2,7 +2,39 @@ import React from "react";
 import Link from "next/link";
 import { Heading, Subheading, SectionHeader } from "../ui/Typography";
 
-const projects = [
+interface FeaturedProject {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  link: string;
+  external?: boolean;
+  isPhoneMockup?: boolean;
+  liveDemo?: string;
+  tags: string[];
+}
+
+const projects: FeaturedProject[] = [
+  {
+    title: "AR Legal — International Trade Law Firm",
+    category: "Client Website",
+    description:
+      "Website for a boutique international trade law practice in Brussels and New Delhi, covering WTO disputes, trade defence, customs, and ESG compliance.",
+    image: "/images/portfolio/rainalegal.png",
+    link: "https://www.rainalegal.com/",
+    external: true,
+    tags: ["Law Firm", "Corporate Website", "Editorial Design", "Responsive UX"],
+  },
+  {
+    title: "Vayumandal Innovations — UAV & Defense Tech",
+    category: "Client Website",
+    description:
+      "Website for an indigenous Indian UAV manufacturer showcasing FPV drones, VTOL platforms, training programs, defense reach, and hardware store.",
+    image: "/images/portfolio/vayumandalinnovations-products.png",
+    link: "https://www.vayumandalinnovations.com/",
+    external: true,
+    tags: ["UAV & Defense Tech", "Product Catalog", "Interactive UI"],
+  },
   {
     title: "Modern Clothing Brand E-Commerce Template",
     category: "Next.js + Tailwind CSS Storefront",
@@ -14,13 +46,14 @@ const projects = [
     tags: ["Next.js", "Tailwind CSS", "TypeScript", "E-Commerce"],
   },
   {
-    title: "Zirise App - Organic Dairy E-Commerce",
+    title: "Zirise App - Mobile E-Commerce Platform",
     category: "Mobile App & UI/UX Design",
     description:
-      "Farm-to-door organic biotic milk & fresh dairy e-commerce mobile platform with 1-click recurring subscriptions, calendar delivery controls, and real-time freshness tracking.",
-    image: "/images/zirise/hero_mockup_2.png",
+      "A mobile e-commerce shopping platform featuring curated collections, transparent bag & bill details, wishlist controls, and Razorpay checkout integration.",
+    image: "/images/zirise/home-screen.jpg",
     link: "/portfolio/zirise",
-    tags: ["Mobile App", "UI/UX Design", "Figma", "E-Commerce"],
+    isPhoneMockup: true,
+    tags: ["Mobile App", "UI/UX Design", "Razorpay", "E-Commerce"],
   },
 ];
 
@@ -42,22 +75,64 @@ export const PortfolioSection: React.FC = () => {
             >
               <div>
                 {/* Thumbnail Preview */}
-                <Link href={project.link} className="block relative aspect-[16/10] overflow-hidden bg-black">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-bold text-gray-900 shadow-sm">
-                    {project.category}
-                  </div>
-                </Link>
+                {project.external ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block relative aspect-[16/10] overflow-hidden bg-black"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-bold text-gray-900 shadow-sm">
+                      {project.category}
+                    </div>
+                  </a>
+                ) : project.isPhoneMockup ? (
+                  <Link
+                    href={project.link}
+                    className="flex items-center justify-center p-4 relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-50/70 via-white to-amber-50/50 border-b border-slate-100"
+                  >
+                    <div className="h-full rounded-[24px] p-1.5 bg-black border-[3px] border-gray-900 shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="h-full w-auto rounded-[18px] object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-bold text-gray-900 shadow-sm">
+                      {project.category}
+                    </div>
+                  </Link>
+                ) : (
+                  <Link href={project.link} className="block relative aspect-[16/10] overflow-hidden bg-black">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-xs font-bold text-gray-900 shadow-sm">
+                      {project.category}
+                    </div>
+                  </Link>
+                )}
 
                 {/* Content */}
                 <div className="p-6 sm:p-8">
                   <Heading level={3} size="md" className="mb-3 group-hover:text-black transition-colors font-bold">
-                    <Link href={project.link}>{project.title}</Link>
+                    {project.external ? (
+                      <a href={project.link} target="_blank" rel="noopener noreferrer">
+                        {project.title}
+                      </a>
+                    ) : (
+                      <Link href={project.link}>{project.title}</Link>
+                    )}
                   </Heading>
                   <Subheading className="text-sm leading-relaxed text-gray-600 mb-6">
                     {project.description}
@@ -78,13 +153,25 @@ export const PortfolioSection: React.FC = () => {
 
               {/* Bottom Actions */}
               <div className="px-6 sm:px-8 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
-                <Link
-                  href={project.link}
-                  className="text-xs sm:text-sm font-bold text-black group-hover:translate-x-1 transition-transform flex items-center gap-1.5"
-                >
-                  <span>View Case Study</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
+                {project.external ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs sm:text-sm font-bold text-black group-hover:translate-x-1 transition-transform flex items-center gap-1.5"
+                  >
+                    <span>Visit Live Website</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={project.link}
+                    className="text-xs sm:text-sm font-bold text-black group-hover:translate-x-1 transition-transform flex items-center gap-1.5"
+                  >
+                    <span>View Case Study</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                )}
 
                 {project.liveDemo && (
                   <a

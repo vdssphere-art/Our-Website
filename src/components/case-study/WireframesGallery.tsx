@@ -7,7 +7,7 @@ const WIREFRAME_COLUMNS = [
   [
     { name: "Login Screen", img: "/images/zirise/c1.1.png" },
     { name: "Wishlist & Cart", img: "/images/zirise/c1.2.jpeg" },
-    { name: "Products Catalog", img: "/images/zirise/c1.3.png" },
+    { name: "Products Catalog", img: "/images/zirise/c1.3.jpeg" },
   ],
   // Column 2
   [
@@ -42,7 +42,7 @@ const WIREFRAME_COLUMNS = [
   // Column 7
   [
     { name: "OTP Authentication", img: "/images/zirise/c7.1.jpeg" },
-    { name: "Daily Subscriptions", img: "/images/zirise/c7.2.png" },
+    { name: "Category & Offers", img: "/images/zirise/c7.2.png" },
     { name: "Order Success", img: "/images/zirise/c7.3.jpeg" },
   ],
 ];

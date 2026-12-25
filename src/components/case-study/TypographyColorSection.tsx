@@ -52,10 +52,14 @@ const COLOR_SWATCHES = [
 export const TypographyColorSection: React.FC = () => {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
-  const handleCopy = (hex: string) => {
-    navigator.clipboard.writeText(hex);
-    setCopiedHex(hex);
-    setTimeout(() => setCopiedHex(null), 2000);
+  const handleCopy = async (hex: string) => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setCopiedHex(hex);
+      setTimeout(() => setCopiedHex(null), 2000);
+    } catch (err) {
+      console.error("Failed to copy color hex", err);
+    }
   };
 
   return (

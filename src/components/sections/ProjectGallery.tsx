@@ -5,7 +5,8 @@ import DriftWall from "../DriftWall";
 
 const SOURCE_PROJECTS = Array.from({ length: 6 }, (_, i) => ({
   image: `/images/projects/project-${i + 1}.jpg`,
-  title: `Project ${i + 1}`,
+  title: `VDS Sphere Selected Work ${String(i + 1).padStart(2, '0')}`,
+  href: '/portfolio',
 }));
 
 export default function ProjectGallery() {
@@ -54,7 +55,7 @@ export default function ProjectGallery() {
           color: "#fff",
         }}
       >
-        <h1
+        <h2
           style={{
             margin: 0,
             fontFamily: "Georgia, serif",
@@ -66,8 +67,8 @@ export default function ProjectGallery() {
         >
           Made with
           <br />
-          VDS.Sphere
-        </h1>
+          VDS Sphere
+        </h2>
       </div>
 
       <div

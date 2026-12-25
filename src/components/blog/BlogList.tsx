@@ -141,7 +141,7 @@ export const BlogList: React.FC<BlogListProps> = ({
             No articles found
           </h3>
           <p className="text-sm text-gray-500 max-w-sm mx-auto mb-6">
-            We couldn't find any articles matching "{searchQuery}". Try searching for another topic or reset your filters.
+            We couldn&apos;t find any articles matching &quot;{searchQuery}&quot;. Try searching for another topic or reset your filters.
           </p>
           <button
             onClick={() => {

@@ -63,7 +63,7 @@ export const ServicesSection: React.FC = () => {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section id="services" className="py-20 md:py-32 bg-black text-white border-y border-neutral-800">
+    <section id="services" className="py-20 md:py-32 bg-black text-white border-y border-neutral-800 scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col max-w-3xl mb-12 text-center items-center mx-auto">

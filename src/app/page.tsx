@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -6,9 +7,14 @@ import {
   ProblemSection,
   AboutSection,
   ProjectGallery,
-  FAQ
+  FAQ,
 } from "@/components/sections";
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

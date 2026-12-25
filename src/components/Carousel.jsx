@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useMotionValue, useTransform, AnimatePresence } from 'motion/react';
+import { motion, useMotionValue, useTransform } from 'motion/react';
 // replace icons with your own if needed
 import { FiCircle, FiCode, FiFileText, FiLayers, FiLayout } from 'react-icons/fi';
 
@@ -32,7 +32,7 @@ const DEFAULT_ITEMS = [
   },
   {
     title: 'Common UI',
-    description: 'Common UI components are coming soon!',
+    description: 'Reusable UI patterns built for consistency.',
     id: 5,
     icon: <FiCode className="carousel-icon" />
   }
@@ -128,7 +128,7 @@ export default function Carousel({
   }, [items, loop]);
 
   const [position, setPosition] = useState(loop ? 1 : 0);
-  const x = useMotionValue(0);
+  const x = useMotionValue(-(loop ? 1 : 0) * trackItemOffset);
   const [isHovered, setIsHovered] = useState(false);
   const [isJumping, setIsJumping] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -158,18 +158,6 @@ export default function Carousel({
 
     return () => clearInterval(timer);
   }, [autoplay, autoplayDelay, isHovered, pauseOnHover, itemsForRender.length]);
-
-  useEffect(() => {
-    const startingPosition = loop ? 1 : 0;
-    setPosition(startingPosition);
-    x.set(-startingPosition * trackItemOffset);
-  }, [items.length, loop, trackItemOffset, x]);
-
-  useEffect(() => {
-    if (!loop && position > itemsForRender.length - 1) {
-      setPosition(Math.max(0, itemsForRender.length - 1));
-    }
-  }, [itemsForRender.length, loop, position]);
 
   const effectiveTransition = isJumping ? { duration: 0 } : SPRING_OPTIONS;
 

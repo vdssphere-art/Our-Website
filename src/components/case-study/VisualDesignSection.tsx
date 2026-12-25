@@ -6,92 +6,100 @@ interface Hotspot {
   id: string;
   title: string;
   description: string;
-  x: string; // percentage
-  y: string; // percentage
+  x: string;
+  y: string;
   side: "left" | "right";
 }
 
 const SCREEN_1_HOTSPOTS: Hotspot[] = [
   {
-    id: "menu",
-    title: "Menu & Quick Services",
-    description: "Instant access to all main categories, farm certifications, and specialized biotic delivery services.",
+    id: "savings",
+    title: "Order Savings Banner",
+    description: "Shows the total discount applied on the current bag.",
+    x: "25%",
+    y: "15%",
+    side: "left",
+  },
+  {
+    id: "bag-items",
+    title: "Bag Items & Quantity",
+    description: "Edit quantities, remove items, and view per-item discounts.",
     x: "28%",
-    y: "12%",
+    y: "34%",
     side: "left",
   },
   {
-    id: "notification",
-    title: "Notifications & Alerts",
-    description: "Notifies users about morning dispatch time, flash deals, order confirmations, and discount vouchers.",
-    x: "82%",
-    y: "12%",
+    id: "wishlist",
+    title: "Save to Wishlist",
+    description: "Move bag items to wishlist to buy later.",
+    x: "35%",
+    y: "79%",
+    side: "left",
+  },
+  {
+    id: "bill-details",
+    title: "Bill Details Breakdown",
+    description: "Displays MRP total, bag discount, and free shipping.",
+    x: "76%",
+    y: "66%",
     side: "right",
   },
   {
-    id: "offers",
-    title: "Super Saving Offers",
-    description: "Curated seasonal deals, bulk order discounts, and farm bundles displayed with vivid badges.",
-    x: "30%",
-    y: "42%",
-    side: "left",
-  },
-  {
-    id: "profile",
-    title: "User Profile & Settings",
-    description: "Manage multiple delivery addresses, payment methods, milk subscription calendars, and support tickets.",
-    x: "80%",
-    y: "42%",
+    id: "razorpay",
+    title: "Razorpay Checkout Bar",
+    description: "Sticky payable total launching directly into Razorpay payment.",
+    x: "78%",
+    y: "85%",
     side: "right",
-  },
-  {
-    id: "subscription",
-    title: "Subscription Manager",
-    description: "Flexible recurring monthly or weekly delivery options with 1-tap pause, resume, or bottle quantity adjustment.",
-    x: "30%",
-    y: "75%",
-    side: "left",
   },
   {
     id: "navbar",
-    title: "Bottom Navigation Bar",
-    description: "Seamless 1-thumb switching between Home, Catalog, Search, Active Deliveries, and Profile.",
-    x: "80%",
-    y: "88%",
+    title: "Bottom Navigation",
+    description: "Quick switch between Home, Bag (with count), and Account.",
+    x: "50%",
+    y: "95%",
     side: "right",
   },
 ];
 
 const SCREEN_2_HOTSPOTS: Hotspot[] = [
   {
-    id: "products",
-    title: "Category Product Catalog",
-    description: "Grid view of certified organic dairy items with live stock status, bottle sizes, and fat percentage details.",
-    x: "72%",
+    id: "grid",
+    title: "Curated Product Grid",
+    description: "2-column cards with brand, price, MRP, and discount percentage.",
+    x: "28%",
     y: "28%",
     side: "right",
   },
   {
-    id: "buynow",
-    title: "Instant 1-Click Buy Now",
-    description: "Frictionless direct checkout button allowing users to complete one-off purchases without repetitive cart steps.",
-    x: "75%",
-    y: "56%",
+    id: "badges",
+    title: "Wishlist & New Badges",
+    description: "Quick heart icon to save items and tags for new arrivals.",
+    x: "84%",
+    y: "53%",
     side: "right",
   },
   {
-    id: "description",
-    title: "Nutritional & Farm Description",
-    description: "Concise product summary highlighting farm provenance, temperature logging, and zero-preservative guarantee.",
-    x: "72%",
-    y: "80%",
+    id: "sort-filter",
+    title: "Floating Sort & Filter",
+    description: "Easy-to-reach controls to sort and filter curated listings.",
+    x: "50%",
+    y: "86%",
+    side: "right",
+  },
+  {
+    id: "nav",
+    title: "Quick Navigation Bar",
+    description: "Jump straight between Home, Bag, and Account from any collection.",
+    x: "50%",
+    y: "95%",
     side: "right",
   },
 ];
 
 export const VisualDesignSection: React.FC = () => {
-  const [activeHotspot1, setActiveHotspot1] = useState<string>("subscription");
-  const [activeHotspot2, setActiveHotspot2] = useState<string>("buynow");
+  const [activeHotspot1, setActiveHotspot1] = useState<string>("razorpay");
+  const [activeHotspot2, setActiveHotspot2] = useState<string>("grid");
 
   return (
     <section id="visual-design" className="py-20 md:py-28 bg-white border-b border-gray-100">
@@ -107,18 +115,18 @@ export const VisualDesignSection: React.FC = () => {
             <span className="text-[#F97316]">Visual Design</span> & Core Features
           </h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600 font-normal">
-            Detailed breakdown of key user interaction points, callouts, and design micro-decisions. Click any hotspot below to inspect.
+            Quick overview of the key shopping screens. Click any pin to inspect.
           </p>
         </div>
 
-        {/* Showcase Feature 1: Navigation, Offers & Subscription */}
+        {/* Showcase Feature 1: Razorpay Integration & Bag Checkout */}
         <div className="rounded-3xl bg-slate-50 border border-slate-200/80 p-6 sm:p-10 mb-16 shadow-xs">
           <div className="text-center max-w-xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
               Feature Deep Dive 01
             </span>
             <h3 className="text-2xl font-bold text-gray-900 mt-1">
-              Navigation & Subscription Dashboard
+              Razorpay Integration
             </h3>
           </div>
 
@@ -152,8 +160,8 @@ export const VisualDesignSection: React.FC = () => {
             <div className="lg:col-span-4 flex justify-center order-1 lg:order-2">
               <div className="relative max-w-[280px] rounded-[34px] p-2 bg-black border-4 border-gray-900 shadow-2xl">
                 <img
-                  src="/images/zirise/visual_menu_screen.png"
-                  alt="Zirise Menu & Navigation Screen"
+                  src="/images/zirise/bag-checkout.jpg"
+                  alt="Zirise My Bag & Razorpay Checkout Screen"
                   className="rounded-[28px] w-full h-auto object-cover"
                 />
 
@@ -203,14 +211,14 @@ export const VisualDesignSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Showcase Feature 2: Product Details & 1-Click Ordering */}
+        {/* Showcase Feature 2: Curated Collections */}
         <div className="rounded-3xl bg-gradient-to-br from-[#FFF7ED]/40 to-slate-50 border border-[#FB923C]/20 p-6 sm:p-10 shadow-xs">
           <div className="text-center max-w-xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C]">
               Feature Deep Dive 02
             </span>
             <h3 className="text-2xl font-bold text-gray-900 mt-1">
-              Product Discovery & 1-Click Purchase
+              Curated Collections
             </h3>
           </div>
 
@@ -219,8 +227,8 @@ export const VisualDesignSection: React.FC = () => {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative max-w-[280px] rounded-[34px] p-2 bg-black border-4 border-gray-900 shadow-2xl">
                 <img
-                  src="/images/zirise/visual_product_detail.png"
-                  alt="Zirise Product Detail Screen"
+                  src="/images/zirise/curated-collection.jpg"
+                  alt="Zirise Curated Collection Screen"
                   className="rounded-[28px] w-full h-auto object-cover"
                 />
 
@@ -243,7 +251,7 @@ export const VisualDesignSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Annotations List with Detailed Breakdown */}
+            {/* Right Annotations List */}
             <div className="lg:col-span-7 space-y-4">
               {SCREEN_2_HOTSPOTS.map((hotspot) => (
                 <div

@@ -11,56 +11,6 @@ export const CaseStudyNav: React.FC = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Project Results Summary */}
-        <div className="bg-gray-900/80 border border-gray-800 rounded-3xl p-8 sm:p-12 mb-16 backdrop-blur-md">
-          <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
-              Impact & Results
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2 text-white">
-              Transforming Daily Dairy Commerce at Scale
-            </h2>
-            <p className="text-gray-400 mt-3 text-base sm:text-lg leading-relaxed font-normal">
-              Post-launch metrics demonstrated strong product-market fit and sustained recurring engagement:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 pt-8 border-t border-gray-800">
-            <div>
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#F97316]">
-                94%
-              </div>
-              <div className="text-xs sm:text-sm text-gray-400 mt-1">
-                Monthly Subscription Retention
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-extrabold text-white">
-                3.2s
-              </div>
-              <div className="text-xs sm:text-sm text-gray-400 mt-1">
-                Average Repeat Checkout Time
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#F97316]">
-                4.9 ★
-              </div>
-              <div className="text-xs sm:text-sm text-gray-400 mt-1">
-                App Store & Play Store Rating
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-extrabold text-white">
-                +62%
-              </div>
-              <div className="text-xs sm:text-sm text-gray-400 mt-1">
-                Increase in Average Order Value
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Next Case Study & Agency Hire CTA */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Next Case Study Preview Card */}
@@ -99,7 +49,7 @@ export const CaseStudyNav: React.FC = () => {
                 Have a product idea you want to bring to life?
               </h3>
               <p className="text-sm text-gray-400 mt-2 leading-relaxed">
-                VDS_SPHERE crafts high-impact mobile apps, custom web software, and world-class design systems for ambitious startups and businesses.
+                VDS_SPHERE crafts high-impact mobile apps, custom web software, and scalable digital products for ambitious startups and businesses.
               </p>
             </div>
 

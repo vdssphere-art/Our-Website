@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
             <Link href="/" className="flex items-center gap-3 mb-4">
               <img
                 src="/images/vdslogo.png"
-                alt="VDS Logo"
+                alt="VDS Sphere"
                 className="h-9 w-auto object-contain"
               />
               <span className="font-extrabold text-xl tracking-tight text-white">
@@ -20,16 +20,16 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <Subheading className="max-w-md text-sm leading-relaxed text-gray-400">
-              VDS_SPHERE is a modern freelance software & digital product agency.
+              VDS Sphere (VDS_SPHERE) is a modern freelance software &amp; digital product agency.
               We build scalable web applications, mobile experiences, and custom cloud solutions for modern teams.
             </Subheading>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-white mb-4 text-sm tracking-wider uppercase">
+            <h2 className="font-bold text-white mb-4 text-sm tracking-wider uppercase">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>
                 <Link href="/#about" className="hover:text-white transition-colors">
@@ -61,9 +61,9 @@ export const Footer: React.FC = () => {
 
           {/* Agency Focus */}
           <div>
-            <h4 className="font-bold text-white mb-4 text-sm tracking-wider uppercase">
+            <h2 className="font-bold text-white mb-4 text-sm tracking-wider uppercase">
               Capabilities
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>Full Stack Web Apps</li>
               <li>Mobile App Development</li>
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500">
-          <p>© {new Date().getFullYear()} VDS_SPHERE Agency. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} VDS Sphere. All rights reserved.</p>
           <p className="mt-4 sm:mt-0">Built with Next.js & Tailwind CSS</p>
         </div>
       </div>

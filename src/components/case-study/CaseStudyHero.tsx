@@ -45,7 +45,7 @@ export const CaseStudyHero: React.FC = () => {
 
             {/* Subtitle / Value Proposition */}
             <p className="text-lg sm:text-xl text-gray-600 font-normal leading-relaxed max-w-xl">
-              Keep yourself healthy by purchasing organic milk, farm-fresh dairy, and clean grocery essentials directly from verified biotic farms.
+              A mobile e-commerce platform built for discovering curated products across home and lifestyle, managing your bag effortlessly, and checking out securely with Razorpay.
             </p>
 
             {/* Project Quick Overview Grid */}
@@ -55,15 +55,15 @@ export const CaseStudyHero: React.FC = () => {
                   Client
                 </div>
                 <div className="text-sm font-semibold text-gray-900 mt-0.5">
-                  Zirise Biotics
+                  Zirise
                 </div>
               </div>
               <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-100 shadow-xs">
                 <div className="text-[11px] uppercase tracking-wider font-bold text-gray-600">
-                  Timeline
+                  Payments
                 </div>
                 <div className="text-sm font-semibold text-gray-900 mt-0.5">
-                  12 Weeks
+                  Razorpay
                 </div>
               </div>
               <div className="bg-white/80 backdrop-blur-xs p-3.5 rounded-xl border border-gray-100 shadow-xs">

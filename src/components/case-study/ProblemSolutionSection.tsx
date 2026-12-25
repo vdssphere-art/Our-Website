@@ -12,10 +12,10 @@ export const ProblemSolutionSection: React.FC = () => {
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-            Bridging Farm Freshness & Mobile Convenience
+            Making Mobile E-Commerce Fast & Effortless
           </h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600 font-normal">
-            How we transformed a traditional organic dairy supply chain into an intuitive, high-converting mobile subscription platform.
+            How we shaped Zirise into a clean, intuitive shopping app built for curated discovery and frictionless checkout.
           </p>
         </div>
 
@@ -31,11 +31,11 @@ export const ProblemSolutionSection: React.FC = () => {
               </div>
 
               <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">
-                Daily Essentials Ordering Was Fragmented & Rigid
+                Mobile Shopping Flows Felt Cluttered & Slow
               </h3>
 
               <p className="text-gray-600 text-base leading-relaxed mb-6 font-normal">
-                Modern consumers want authentic, unadulterated organic milk delivered before breakfast. However, existing delivery apps suffer from complex schedule management, opaque sourcing details, rigid cancellation policies, and clunky checkout steps that lead to high churn.
+                Online shoppers want to browse deals quickly, understand their real savings before paying, and complete checkout without friction. Many mobile storefronts bury filters, obscure discount totals, and rely on clunky payment flows that lead to cart abandonment.
               </p>
 
               {/* Problem Bullets */}
@@ -45,7 +45,7 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✕
                   </span>
                   <span>
-                    <strong>Inflexible Schedules:</strong> Users could not easily pause or skip deliveries when traveling without contacting customer support.
+                    <strong>Cluttered Product Discovery:</strong> Hard-to-scan catalogs and buried sort/filter options slowed down browsing.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -53,7 +53,7 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✕
                   </span>
                   <span>
-                    <strong>Lack of Farm Transparency:</strong> Shoppers had little visibility into batch testing, farm origin, or pasteurization timelines.
+                    <strong>Unclear Savings & Pricing:</strong> Shoppers had to guess their final payable amount, discounts, and shipping fees.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -61,15 +61,15 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✕
                   </span>
                   <span>
-                    <strong>High Cart Drop-off:</strong> Checkout flows took up to 6 screens for simple routine recurring orders.
+                    <strong>Checkout Drop-Off:</strong> Extra steps and unpolished payment transitions discouraged completing orders on mobile.
                   </span>
                 </li>
               </ul>
             </div>
 
             <div className="mt-8 pt-4 border-t border-slate-200/60 flex items-center justify-between text-xs text-gray-600">
-              <span>Identified in Initial User Research Phase</span>
-              <span className="font-semibold text-red-600">High Churn Rate</span>
+              <span>Identified in Initial Research Phase</span>
+              <span className="font-semibold text-red-600">High Cart Abandonment</span>
             </div>
           </div>
 
@@ -83,11 +83,11 @@ export const ProblemSolutionSection: React.FC = () => {
               </div>
 
               <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">
-                Frictionless 1-Tap Subscriptions & Verified Freshness
+                Curated Collections & Seamless Razorpay Checkout
               </h3>
 
               <p className="text-gray-700 text-base leading-relaxed mb-6 font-normal">
-                We engineered an end-to-end mobile experience focused on autonomy and delight: 1-click subscription management with calendar-based delivery controls, transparent farm-to-table traceability, and streamlined instant purchasing.
+                We designed a clean end-to-end shopping experience centered on easy discovery, upfront bill transparency, and direct Razorpay checkout right from the bag screen.
               </p>
 
               {/* Solution Bullets */}
@@ -97,7 +97,7 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✓
                   </span>
                   <span>
-                    <strong>Smart Subscription Scheduler:</strong> Intuitive calendar controls to toggle, swap bottle sizes, or pause delivery with a single swipe.
+                    <strong>Curated Collections:</strong> Crisp 2-column product grids with wishlist hearts, discount tags, and floating Sort/Filter controls.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -105,7 +105,7 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✓
                   </span>
                   <span>
-                    <strong>Biotic Farm Verification:</strong> Direct farm profile cards with daily quality certificates and temperature logging.
+                    <strong>Transparent Bag & Bill Details:</strong> Live savings banner, MRP vs. discount breakdown, free shipping callout, and quantity steppers.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -113,15 +113,15 @@ export const ProblemSolutionSection: React.FC = () => {
                     ✓
                   </span>
                   <span>
-                    <strong>Express 1-Click Buy Now:</strong> Instant order placement reducing repetitive micro-transactions to under 3 seconds.
+                    <strong>Razorpay Checkout Integration:</strong> Persistent payable bar handing off directly to Razorpay for fast, secure mobile payments.
                   </span>
                 </li>
               </ul>
             </div>
 
             <div className="mt-8 pt-4 border-t border-[#FB923C]/20 flex items-center justify-between text-xs text-gray-700">
-              <span>Delivered in Production MVP</span>
-              <span className="font-semibold text-[#EA580C]">94% Recurring Retention</span>
+              <span>Delivered in Zirise App</span>
+              <span className="font-semibold text-[#EA580C]">Streamlined E-Commerce UX</span>
             </div>
           </div>
         </div>

@@ -19,7 +19,7 @@ export const Navbar: React.FC = () => {
         <Link href="/" className="flex items-center gap-2.5 group">
           <img
             src="/images/vdslogo.png"
-            alt="VDS Logo"
+            alt="VDS Sphere"
             className="h-8 w-auto object-contain group-hover:scale-105 transition-transform"
           />
           <span className="font-extrabold text-lg sm:text-xl tracking-tight text-black">

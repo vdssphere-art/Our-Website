@@ -6,15 +6,24 @@ import { CaseStudyHero } from "@/components/case-study/CaseStudyHero";
 import { ProblemSolutionSection } from "@/components/case-study/ProblemSolutionSection";
 import { WireframesGallery } from "@/components/case-study/WireframesGallery";
 import { DesignProcessSection } from "@/components/case-study/DesignProcessSection";
-import { ProjectTimeline } from "@/components/case-study/ProjectTimeline";
 import { VisualDesignSection } from "@/components/case-study/VisualDesignSection";
-import { TypographyColorSection } from "@/components/case-study/TypographyColorSection";
 import { CaseStudyNav } from "@/components/case-study/CaseStudyNav";
 
 export const metadata: Metadata = {
-  title: "Zirise App - UI/UX & Mobile E-Commerce Case Study | VDS_SPHERE",
+  title: "Zirise App — Mobile E-Commerce Case Study",
   description:
-    "Comprehensive UI/UX design and frontend development case study for Zirise App - an organic biotic milk & fresh dairy e-commerce mobile platform.",
+    "UI/UX design and frontend development case study for Zirise App — a mobile e-commerce platform featuring curated collections, clear bag breakdowns, and Razorpay checkout integration.",
+  alternates: {
+    canonical: "/portfolio/zirise",
+  },
+  openGraph: {
+    title: "Zirise App — Mobile E-Commerce Case Study | VDS Sphere",
+    description:
+      "Mobile e-commerce platform featuring curated collections, clear bag breakdowns, and Razorpay checkout integration.",
+    url: "/portfolio/zirise",
+    type: "article",
+    images: [{ url: "/images/zirise/home-screen.jpg", alt: "Zirise App" }],
+  },
 };
 
 export default function ZiriseCaseStudyPage() {
@@ -37,14 +46,8 @@ export default function ZiriseCaseStudyPage() {
         {/* 5-Stage Design Thinking Process */}
         <DesignProcessSection />
 
-        {/* 12-Week Project Timeline */}
-        <ProjectTimeline />
-
         {/* Visual Design Spotlight with Hotspots */}
         <VisualDesignSection />
-
-        {/* Typography & Color Architecture */}
-        <TypographyColorSection />
 
         {/* Next Case Study & CTA Footer */}
         <CaseStudyNav />

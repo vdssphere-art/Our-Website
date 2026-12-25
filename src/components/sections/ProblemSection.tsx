@@ -286,16 +286,6 @@ export default function ProblemSection() {
           scroll-behavior: smooth;
         }
 
-        body {
-          margin: 0;
-          background: #ffffff;
-          color: #060e15;
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
-        }
-
 
         /* =====================================
            MAIN SECTION
