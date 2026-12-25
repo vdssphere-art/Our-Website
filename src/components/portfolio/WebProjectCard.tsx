@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 
 interface PreviewImage {
   label: string;
@@ -13,6 +14,7 @@ interface WebProjectCardProps {
   titleAccent: string;
   description: string;
   liveUrl: string;
+  caseStudyUrl?: string;
   tags: string[];
   images: PreviewImage[];
 }
@@ -23,6 +25,7 @@ export const WebProjectCard: React.FC<WebProjectCardProps> = ({
   titleAccent,
   description,
   liveUrl,
+  caseStudyUrl,
   tags,
   images,
 }) => {
@@ -81,6 +84,15 @@ export const WebProjectCard: React.FC<WebProjectCardProps> = ({
               <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
           </a>
+          {caseStudyUrl && (
+            <Link
+              href={caseStudyUrl}
+              className="px-6 py-3.5 rounded-xl bg-white hover:bg-orange-50/50 border border-gray-200 text-gray-900 font-bold text-sm transition-all shadow-xs active:scale-95 flex items-center gap-2"
+            >
+              <span>Read Case Study</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          )}
         </div>
       </div>
 

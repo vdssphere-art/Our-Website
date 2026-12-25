@@ -72,6 +72,7 @@ export default function WebPortfolioPage() {
                 titleAccent="UAV & Defense Tech"
                 description="Website for an indigenous Indian UAV manufacturer featuring FPV drones, VTOL platforms, kamikaze drones, drone training programs, components store, and an operational reach showcase."
                 liveUrl="https://www.vayumandalinnovations.com/"
+                caseStudyUrl="/portfolio/vayumandal"
                 tags={[
                   "UAV & Defense Tech",
                   "Product Catalog",

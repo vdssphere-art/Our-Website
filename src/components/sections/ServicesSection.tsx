@@ -63,24 +63,26 @@ export const ServicesSection: React.FC = () => {
   const [activeHoverId, setActiveHoverId] = useState<string | null>(null);
 
   return (
-    <section id="services" className="py-20 md:py-32 bg-black text-white border-y border-neutral-800 scroll-mt-16">
+    <section
+      id="services"
+      className="py-20 md:py-32 bg-[#f5f5f2] text-black border-y border-[#e2e2df] scroll-mt-16"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col max-w-3xl mb-12 text-center items-center mx-auto">
-          <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white bg-neutral-800 border border-neutral-700 rounded-full mb-4 shadow-sm">
+          <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#888] bg-white border border-[#ddd] rounded-full mb-4 shadow-sm">
             Services Showcase
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight mb-4">
             End-to-End Solutions
           </h2>
-          <p className="text-base sm:text-lg text-neutral-400 max-w-2xl font-normal">
+          <p className="text-base sm:text-lg text-neutral-500 max-w-2xl font-normal">
             Explore our specialized development, design, and growth capabilities. Hover over any service to view key details.
           </p>
         </div>
 
         {/* Asymmetric 5-Card Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-
           {/* LEFT 2x2 GRID (4 Cards) */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {gridServices.map((service) => {
@@ -100,22 +102,20 @@ export const ServicesSection: React.FC = () => {
                     className={`w-full h-full object-cover ${service.objectPosition || "object-center"} transition-transform duration-500 group-hover:scale-105`}
                   />
 
-                  {/* HOVER OVERLAY (Translucent tint over image + title at bottom left + white bottom bar) */}
+                  {/* HOVER OVERLAY */}
                   <div
-                    className={`absolute inset-0 ${service.tint} flex flex-col justify-between transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
-                      }`}
+                    className={`absolute inset-0 ${service.tint} flex flex-col justify-between transition-opacity duration-300 ${
+                      isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
                   >
-                    {/* Upper transparent spacer */}
                     <div className="flex-1" />
 
-                    {/* Bold Title at bottom left of image area */}
                     <div className="p-5 pb-3 text-left">
                       <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none drop-shadow-md">
                         {service.title}
                       </h3>
                     </div>
 
-                    {/* White Bottom Footer Bar */}
                     <div className="bg-white px-4 py-3 flex items-center justify-between border-t border-slate-100 shadow-lg">
                       <span className="text-xs font-medium text-slate-700 truncate mr-2">
                         {service.subtitle}
@@ -148,29 +148,25 @@ export const ServicesSection: React.FC = () => {
                   onMouseLeave={() => setActiveHoverId(null)}
                   className="group relative h-[380px] sm:h-[440px] lg:h-[616px] rounded-xl overflow-hidden shadow-md border border-neutral-800 bg-neutral-900 cursor-pointer transition-all duration-300 hover:shadow-2xl hover:border-neutral-700"
                 >
-                  {/* Clean Normal Image */}
                   <img
                     src={featuredService.image}
                     alt={featuredService.displayTitle}
                     className={`w-full h-full object-cover ${featuredService.objectPosition || "object-center"} transition-transform duration-500 group-hover:scale-105`}
                   />
 
-                  {/* HOVER OVERLAY */}
                   <div
-                    className={`absolute inset-0 ${featuredService.tint} flex flex-col justify-between transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
-                      }`}
+                    className={`absolute inset-0 ${featuredService.tint} flex flex-col justify-between transition-opacity duration-300 ${
+                      isHovered ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
                   >
-                    {/* Upper transparent spacer */}
                     <div className="flex-1" />
 
-                    {/* Bold Title at bottom left of image area */}
                     <div className="p-6 sm:p-8 pb-4 text-left">
                       <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight drop-shadow-md">
                         {featuredService.title}
                       </h3>
                     </div>
 
-                    {/* White Bottom Footer Bar */}
                     <div className="bg-white px-5 py-4 flex items-center justify-between border-t border-slate-100 shadow-lg">
                       <span className="text-xs sm:text-sm font-semibold text-slate-700 truncate mr-3">
                         {featuredService.subtitle}
@@ -190,12 +186,8 @@ export const ServicesSection: React.FC = () => {
               );
             })()}
           </div>
-
         </div>
       </div>
     </section>
   );
 };
-
-
-

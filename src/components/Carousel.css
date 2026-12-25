@@ -10,7 +10,7 @@
 }
 
 .carousel-container:hover {
-  border-color: rgba(230, 0, 103, 0.25);
+  border-color: rgba(255, 159, 28, 0.25);
 }
 
 .carousel-track {
@@ -38,13 +38,13 @@
 
 .carousel-container.round {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: radial-gradient(ellipse at center, rgba(230, 0, 103, 0.04) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255, 159, 28, 0.04) 0%, transparent 70%);
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .carousel-container.round:hover {
-  border-color: rgba(230, 0, 103, 0.3);
-  box-shadow: 0 0 60px rgba(230, 0, 103, 0.08);
+  border-color: rgba(255, 159, 28, 0.3);
+  box-shadow: 0 0 60px rgba(255, 159, 28, 0.08);
 }
 
 .carousel-item.round {
@@ -67,9 +67,9 @@
   background: conic-gradient(
     from 0deg,
     transparent 0%,
-    rgba(230, 0, 103, 0.3) 25%,
+    rgba(255, 159, 28, 0.3) 25%,
     transparent 50%,
-    rgba(230, 0, 103, 0.2) 75%,
+    rgba(255, 159, 28, 0.2) 75%,
     transparent 100%
   );
   opacity: 0;
@@ -124,8 +124,8 @@
 }
 
 .carousel-indicator.active {
-  background-color: #e60067;
-  box-shadow: 0 0 12px rgba(230, 0, 103, 0.5);
+  background-color: #FF9F1C;
+  box-shadow: 0 0 12px rgba(255, 159, 28, 0.5);
 }
 
 .carousel-indicator.inactive {
@@ -146,13 +146,13 @@
   justify-content: center;
   border-radius: 50%;
   background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-  box-shadow: 0 2px 12px rgba(230, 0, 103, 0.2);
+  box-shadow: 0 2px 12px rgba(255, 159, 28, 0.2);
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .carousel-item:hover .carousel-icon-container,
 .carousel-item.round:hover .carousel-icon-container {
-  box-shadow: 0 4px 20px rgba(230, 0, 103, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 159, 28, 0.4);
 }
 
 .carousel-icon {
@@ -205,13 +205,13 @@
 }
 
 .carousel-indicator:focus-visible {
-  outline: 2px solid #e60067;
+  outline: 2px solid #FF9F1C;
   outline-offset: 2px;
 }
 
 .carousel-indicator.active {
-  background-color: #e60067;
-  box-shadow: 0 0 12px rgba(230, 0, 103, 0.5);
+  background-color: #FF9F1C;
+  box-shadow: 0 0 12px rgba(255, 159, 28, 0.5);
 }
 
 .carousel-indicator.inactive {

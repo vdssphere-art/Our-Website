@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Minus } from 'lucide-react';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    question: "What kind of projects does VDS_SPHERE take on?",
+    question: "What kind of projects does VDS Sphere take on?",
     answer:
       "We design and build web applications, mobile apps, e-commerce storefronts, UI/UX design systems, and custom software. From a focused landing page to a full product build, we scope each engagement around your goals.",
   },
@@ -26,7 +26,7 @@ const faqs = [
       "Our core stack includes Next.js, React, TypeScript, Tailwind CSS, Node.js, and React Native. We choose tools based on what is best for scalability, performance, and long-term maintainability rather than trends.",
   },
   {
-    question: "How much does it cost to work with VDS_SPHERE?",
+    question: "How much does it cost to work with VDS Sphere?",
     answer:
       "Pricing depends on scope, complexity, and timelines. We offer fixed-price project quotes as well as flexible monthly retainers for ongoing design and engineering support, with transparent milestones and no hidden fees.",
   },
@@ -98,7 +98,6 @@ export default function FAQSection() {
   );
 }
 
-// Separate component for the nested individual questions
 function SubFAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -109,9 +108,7 @@ function SubFAQItem({ question, answer }: { question: string; answer: string }) 
         aria-expanded={isOpen}
         className="w-full flex justify-between items-center py-6 text-left hover:text-gray-300 transition-colors"
       >
-        <span className="text-lg md:text-xl font-medium pr-8">
-          {question}
-        </span>
+        <span className="text-lg md:text-xl font-medium pr-8">{question}</span>
         <div className="flex-shrink-0">
           {isOpen ? (
             <Minus className="w-6 h-6" strokeWidth={1.5} />

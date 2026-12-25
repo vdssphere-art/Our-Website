@@ -65,10 +65,12 @@ export const Footer: React.FC = () => {
               Capabilities
             </h2>
             <ul className="space-y-2.5 text-sm text-gray-400">
-              <li>Full Stack Web Apps</li>
-              <li>Mobile App Development</li>
-              <li>UI/UX Design Systems</li>
-              <li>API & Cloud Infrastructure</li>
+              <li>Website Design</li>
+              <li>UI UX Design</li>
+              <li>Web Development</li>
+              <li>Corporate Website Design</li>
+              <li>Digital Marketing</li>
+              <li>Video Production</li>
             </ul>
           </div>
         </div>

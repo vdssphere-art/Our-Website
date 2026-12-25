@@ -5,17 +5,13 @@ import DriftWall from "../DriftWall";
 
 const SOURCE_PROJECTS = Array.from({ length: 6 }, (_, i) => ({
   image: `/images/projects/project-${i + 1}.jpg`,
-  title: `VDS Sphere Selected Work ${String(i + 1).padStart(2, '0')}`,
-  href: '/portfolio',
+  title: `VDS Sphere Selected Work ${String(i + 1).padStart(2, "0")}`,
+  href: "/portfolio",
 }));
 
 export default function ProjectGallery() {
   const items = useMemo(
-    () => [
-      ...SOURCE_PROJECTS,
-      ...SOURCE_PROJECTS,
-      ...SOURCE_PROJECTS,
-    ],
+    () => [...SOURCE_PROJECTS, ...SOURCE_PROJECTS, ...SOURCE_PROJECTS],
     []
   );
 
@@ -42,65 +38,11 @@ export default function ProjectGallery() {
         offsetX="-60px"
       />
 
-      <div
-        style={{
-          position: "absolute",
-          zIndex: 10,
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "100%",
-          textAlign: "center",
-          pointerEvents: "none",
-          color: "#fff",
-        }}
-      >
-        <h2
-          style={{
-            margin: 0,
-            fontFamily: "Georgia, serif",
-            fontSize: "clamp(12px, 1.2vw, 24px)",
-            fontWeight: 100,
-            lineHeight: 0.95,
-            letterSpacing: "-0.04em",
-          }}
-        >
-          Made with
-          <br />
-          VDS Sphere
-        </h2>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          top: "25px",
-          left: "25px",
-          color: "#fff",
-          fontSize: "10px",
-          letterSpacing: "0.18em",
-          opacity: 0.5,
-          pointerEvents: "none",
-          zIndex: 10,
-        }}
-      >
-        OUR PROJECTS
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          right: "25px",
-          bottom: "25px",
-          color: "#fff",
-          fontSize: "10px",
-          letterSpacing: "0.18em",
-          opacity: 0.5,
-          pointerEvents: "none",
-          zIndex: 10,
-        }}
-      >
-        06 / 06
+      {/* OUR PROJECTS - Simple bold italics in orange */}
+      <div className="absolute top-24 sm:top-28 left-6 sm:left-10 z-20 pointer-events-none select-none">
+        <span className="text-[#FF9F1C] font-extrabold italic tracking-wider text-sm sm:text-base uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          OUR PROJECTS
+        </span>
       </div>
     </section>
   );

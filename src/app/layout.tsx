@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import FloatingContactButtons from "@/components/ui/FloatingContactButtons";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -100,7 +101,7 @@ export default function RootLayout({
         inter.variable
       )}
     >
-      <body className="min-h-screen flex flex-col bg-white text-black selection:bg-black selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white text-black selection:bg-black selection:text-white relative">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -108,6 +109,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <FloatingContactButtons />
       </body>
     </html>
   );
